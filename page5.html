@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sinking Text with Background</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: url('bg5.jpg') no-repeat center center fixed;
+      background-size: cover;
+      overflow: hidden;
+    }
+
+    .center-text {
+      color: white;
+      font-size: 3rem;
+      text-align: center;
+      position: relative;
+      display: inline-block;
+      font-family: sans-serif;
+      letter-spacing: 0.1em;
+      overflow: visible;
+    }
+
+    @keyframes sink {
+      0% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+    }
+
+    .center-text span {
+      display: inline-block;
+      animation: sink 4s ease-in forwards;
+    }
+  </style>
+</head>
+<body>
+  <div class="center-text" id="animatedText">please work</div>
+
+  <script>
+    const text = document.getElementById('animatedText');
+    const chars = text.textContent.split('');
+    text.textContent = '';
+
+    chars.forEach((char) => {
+      const span = document.createElement('span');
+      span.textContent = char;
+      // Each letter sinks at a random delay
+      span.style.animationDelay = `${Math.random() * 3}s`;
+      text.appendChild(span);
+    });
+  </script>
+</body>
+</html>
